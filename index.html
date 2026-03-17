@@ -1,0 +1,708 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2113.65">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+    span.s1 {font: 12.0px 'Apple Color Emoji'}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="es"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Kevin’s Finance - Personal Tracker&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="theme-color" content="#0f172a"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="apple-mobile-web-app-capable" content="yes"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Fonts &amp; Icons --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/@phosphor-icons/web"&gt;&lt;/script&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Charts.js --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.jsdelivr.net/npm/chart.js"&gt;&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>:root {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--primary: #6366f1;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--primary-light: #818cf8;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--success: #22c55e;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--danger: #ef4444;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--warning: #f59e0b;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--info: #3b82f6;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--bg-body: #0f172a;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--bg-card: rgba(30, 41, 59, 0.7);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--text-main: #f8fafc;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--text-muted: #94a3b8;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--border: rgba(255, 255, 255, 0.1);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--glass: blur(12px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--radius-lg: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--radius-md: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--safe-top: env(safe-area-inset-top);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--safe-bottom: env(safe-area-inset-bottom);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--ai-accent: #a855f7;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>[data-theme="light"] {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--bg-body: #f1f5f9;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--bg-card: rgba(255, 255, 255, 0.8);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--text-main: #1e293b;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--text-muted: #64748b;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--border: rgba(0, 0, 0, 0.05);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Inter', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: var(--bg-body);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: var(--text-main);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow-x: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding-bottom: calc(90px + var(--safe-bottom));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>min-height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: background 0.3s, color 0.3s;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>header {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: calc(20px + var(--safe-top)) 20px 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: var(--bg-card);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>backdrop-filter: var(--glass);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-bottom: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: sticky;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>top: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>z-index: 100;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--ai-accent)); display: flex; align-items: center; justify-content: center; font-weight: bold; color: white; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.dashboard { padding: 20px; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.full-width { grid-column: 1 / -1; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.main-balance {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: linear-gradient(135deg, #4f46e5, #9333ea);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 30px 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 10px 25px -5px rgba(124, 58, 237, 0.4);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.main-balance .amount { font-size: 2.2rem; font-weight: 800; margin: 8px 0; letter-spacing: -1px; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.stat-card { background: var(--bg-card); backdrop-filter: var(--glass); padding: 16px; border-radius: var(--radius-lg); border: 1px solid var(--border); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.chart-section { background: var(--bg-card); padding: 20px; border-radius: var(--radius-lg); border: 1px solid var(--border); display: flex; flex-direction: column; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.chart-container { position: relative; height: 200px; width: 100%; margin-top: 10px; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.section-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.transaction-list { display: flex; flex-direction: column; gap: 10px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.transaction-item { background: var(--bg-card); padding: 14px; border-radius: var(--radius-md); display: flex; align-items: center; gap: 14px; border: 1px solid var(--border); transition: transform 0.2s; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.transaction-item:active { transform: scale(0.98); }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.icon-box { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: var(--text-main); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.trans-info { flex: 1; min-width: 0; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.trans-name { font-weight: 600; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.trans-meta { font-size: 0.75rem; color: var(--text-muted); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.trans-amount { font-weight: 700; text-align: right; white-space: nowrap; }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.text-success { color: var(--success) !important; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.text-danger { color: var(--danger) !important; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Report Styles */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.report-summary-card { background: var(--bg-card); border-radius: var(--radius-lg); border: 1px solid var(--border); padding: 20px; margin-bottom: 20px; position: relative; overflow: hidden; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.report-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border); align-items: center; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.report-row:last-child { border-bottom: none; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.report-value { font-weight: 700; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.progress-bar-container { width: 100%; height: 8px; background: var(--border); border-radius: 10px; margin-top: 8px; overflow: hidden; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.progress-bar { height: 100%; background: var(--primary); border-radius: 10px; transition: width 0.5s ease-out; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* AI Features Styles */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.ai-badge {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: linear-gradient(135deg, var(--ai-accent), var(--primary));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white; font-size: 0.65rem; padding: 2px 8px; border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 800; text-transform: uppercase; margin-left: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.ai-button {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: linear-gradient(135deg, var(--ai-accent), var(--primary));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white; border: none; padding: 12px 20px; border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 700; display: flex; align-items: center; gap: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer; width: 100%; justify-content: center; margin-top: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: opacity 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.ai-button:disabled { opacity: 0.5; cursor: not-allowed; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.ai-insight-box {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-top: 15px; padding: 15px; background: rgba(168, 85, 247, 0.1);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid rgba(168, 85, 247, 0.2); border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 0.9rem; line-height: 1.5; color: var(--text-main);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: none; position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.loading-dots::after {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>content: '.';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>animation: dots 1.5s steps(5, end) infinite;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes dots { 0%, 20% { content: '.'; } 40% { content: '..'; } 60% { content: '...'; } 80%, 100% { content: ''; } }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Bottom Nav */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.bottom-nav {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: fixed; bottom: 0; left: 0; right: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: var(--bg-card); backdrop-filter: var(--glass);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-top: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex; justify-content: space-around;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 12px 0 calc(12px + var(--safe-bottom));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>z-index: 200;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--text-muted); font-size: 0.65rem; flex: 1; cursor: pointer; transition: color 0.2s; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.nav-item.active { color: var(--primary); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.nav-item i { font-size: 1.5rem; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.fab {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: fixed; bottom: calc(90px + var(--safe-bottom)); right: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 56px; height: 56px; border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: var(--primary); color: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex; align-items: center; justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 1.8rem; box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: none; z-index: 150; cursor: pointer; transition: transform 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.fab:active { transform: scale(0.9); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Modal */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.modal-overlay {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: fixed; top: 0; left: 0; right: 0; bottom: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(0, 0, 0, 0.6); display: none; align-items: flex-end; z-index: 300;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>backdrop-filter: blur(4px);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.modal {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%; background: var(--bg-body); border-radius: 24px 24px 0 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 24px; max-height: 95vh; overflow-y: auto;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: translateY(100%); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.modal.active { transform: translateY(0); }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>input, select, textarea { width: 100%; padding: 14px; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px; outline: none; font-size: 1rem; appearance: none; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>input:focus, select:focus, textarea:focus { border-color: var(--primary); }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.view { padding: 20px; animation: fadeIn 0.4s ease; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.hidden { display: none; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.currency-badge { background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.empty-state { text-align: center; color: var(--text-muted); padding: 40px 20px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.empty-state i { font-size: 3rem; margin-bottom: 15px; opacity: 0.3; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.type-btn { flex: 1; padding: 12px; border-radius: 10px; border: 1px solid var(--border); background: transparent; color: var(--text-muted); font-weight: 700; cursor: pointer; transition: all 0.2s; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.type-btn.active.expense { border-color: var(--danger); color: var(--danger); background: rgba(239, 68, 68, 0.1); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.type-btn.active.income { border-color: var(--success); color: var(--success); background: rgba(34, 197, 94, 0.1); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body data-theme="dark"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;header&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="display:flex; align-items:center; gap:12px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="avatar"&gt;KV&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h1 style="font-size: 1rem; font-weight: 700;"&gt;Kevin’s Finance&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p style="font-size: 0.7rem; color: var(--text-muted);" id="header-date"&gt;...&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="toggleTheme()" style="background:none; border:none; color:var(--text-main); font-size:1.4rem; cursor:pointer;"&gt;&lt;i class="ph ph-moon-stars" id="theme-icon"&gt;&lt;/i&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;main&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- DASHBOARD VIEW --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="view-dashboard" class="view"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="dashboard"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="main-balance full-width"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="currency-badge" id="current-currency-label"&gt;CAD&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="amount" id="net-worth"&gt;$0.00&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p style="font-size: 0.8rem; opacity: 0.8; font-weight: 500;"&gt;Patrimonio Neto&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- AI INSIGHTS CARD --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="stat-card full-width" style="border: 1px solid rgba(168, 85, 247, 0.3); background: linear-gradient(to bottom right, var(--bg-card), rgba(168, 85, 247, 0.05));"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="section-title"&gt;&lt;span&gt;IA Smart Coach &lt;span class="ai-badge"&gt;NUEVO&lt;/span&gt;&lt;/span&gt; &lt;i class="ph ph-sparkle" style="color: var(--ai-accent)"&gt;&lt;/i&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;"&gt;Analiza tus finanzas con el poder de <span class="s1">✨</span> Gemini.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button class="ai-button" id="btn-ai-analyze" onclick="getAIInsight()"&gt;<span class="s1">✨</span> Analizar mi mes&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="ai-insight-result" class="ai-insight-box"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="stat-grid full-width"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="stat-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div style="font-size:0.7rem; color:var(--text-muted); font-weight: 600;"&gt;INGRESOS (MES)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div id="monthly-income" class="text-success" style="font-weight:800; font-size: 1.1rem; margin-top: 4px;"&gt;$0.00&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="stat-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div style="font-size:0.7rem; color:var(--text-muted); font-weight: 600;"&gt;GASTOS (MES)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div id="monthly-expense" class="text-danger" style="font-weight:800; font-size: 1.1rem; margin-top: 4px;"&gt;$0.00&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="chart-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="section-title"&gt;&lt;span&gt;Gastos por Categoría&lt;/span&gt; &lt;i class="ph ph-chart-pie"&gt;&lt;/i&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="chart-container"&gt;&lt;canvas id="categoryChart"&gt;&lt;/canvas&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="chart-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="section-title"&gt;&lt;span&gt;Resumen Mensual&lt;/span&gt; &lt;i class="ph ph-chart-bar"&gt;&lt;/i&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="chart-container"&gt;&lt;canvas id="balanceChart"&gt;&lt;/canvas&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="chart-section full-width"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="section-title"&gt;&lt;span&gt;Evolución Histórica&lt;/span&gt; &lt;i class="ph ph-chart-line-up"&gt;&lt;/i&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="chart-container" style="height: 250px;"&gt;&lt;canvas id="patrimonyChart"&gt;&lt;/canvas&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="full-width"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="section-title"&gt;&lt;span&gt;Actividad Reciente&lt;/span&gt; &lt;a href="#" onclick="showView('transactions')" style="text-transform: none; font-size: 0.75rem; color: var(--primary); text-decoration: none;"&gt;Ver todo&lt;/a&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="recent-transactions" class="transaction-list"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- TRANSACTIONS VIEW --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="view-transactions" class="view hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-title"&gt;&lt;h2&gt;Historial&lt;/h2&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="all-transactions-list" class="transaction-list"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- REPORTS VIEW --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="view-reports" class="view hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-title"&gt;&lt;h2&gt;Reporte Mensual&lt;/h2&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="margin-bottom: 25px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;label style="font-size: 0.8rem; color: var(--text-muted); display: block; margin-bottom: 8px; font-weight: 600;"&gt;CONSULTAR PERIODO&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="month" id="report-month-selector" onchange="generateMonthlyReport()"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="report-content"&gt;&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- AI SAVING RECOMMENDATION --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="ai-saving-card" class="stat-card" style="margin-top: 20px; display: none; border-color: var(--ai-accent);"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="section-title"&gt;&lt;span&gt;Plan de Ahorro IA <span class="s1">✨</span>&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="ai-saving-content" style="font-size: 0.9rem; line-height: 1.4;"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="ai-button" id="btn-ai-save" onclick="getAISavings()"&gt;<span class="s1">✨</span> Generar plan de ahorro&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- SETTINGS VIEW --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="view-settings" class="view hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-title"&gt;&lt;h2&gt;Configuración&lt;/h2&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="report-summary-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;label style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 10px; font-weight: 600;"&gt;MONEDA&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;select id="currency-selector" onchange="changeCurrency()"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;option value="CAD"&gt;CAD&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;option value="USD"&gt;USD&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;option value="COP"&gt;COP&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;option value="EUR"&gt;EUR&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="report-summary-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="section-title"&gt;&lt;span&gt;Asistente Financiero <span class="s1">✨</span>&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;"&gt;Pregúntale a <span class="s1">✨</span> Gemini sobre tus finanzas.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;textarea id="ai-chat-input" placeholder="¿Cómo puedo ahorrar más este mes?" rows="3" style="resize: none;"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="ai-button" onclick="askAIChat()"&gt;<span class="s1">✨</span> Preguntar&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="ai-chat-response" class="ai-insight-box" style="margin-top: 10px;"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="resetApp()" style="width:100%; padding:14px; background:var(--danger); color:white; border:none; border-radius:12px; font-weight: 700;"&gt;Limpiar Datos&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;nav class="bottom-nav"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="nav-item active" onclick="handleNavClick(this, 'dashboard')"&gt;&lt;i class="ph ph-house"&gt;&lt;/i&gt;&lt;span&gt;Inicio&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="nav-item" onclick="handleNavClick(this, 'transactions')"&gt;&lt;i class="ph ph-list-bullets"&gt;&lt;/i&gt;&lt;span&gt;Lista&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="nav-item" onclick="handleNavClick(this, 'reports')"&gt;&lt;i class="ph ph-presentation-chart"&gt;&lt;/i&gt;&lt;span&gt;Resumen&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="nav-item" onclick="handleNavClick(this, 'settings')"&gt;&lt;i class="ph ph-gear"&gt;&lt;/i&gt;&lt;span&gt;Ajustes&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/nav&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="fab" onclick="openModal()"&gt;&lt;i class="ph ph-plus"&gt;&lt;/i&gt;&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- REGISTRATION MODAL --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="modal-overlay" id="modalOverlay" onclick="closeModal()"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="modal" id="modal" onclick="event.stopPropagation()"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h3 style="font-weight: 800;"&gt;Nuevo Registro&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="closeModal()" style="background:none; border:none; font-size:1.5rem; color:var(--text-muted);"&gt;&lt;i class="ph ph-x"&gt;&lt;/i&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;form id="trans-form"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="display: flex; gap: 10px; margin-bottom: 15px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button type="button" id="type-expense" class="type-btn active expense" onclick="setType('expense')"&gt;Gasto&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button type="button" id="type-income" class="type-btn" onclick="setType('income')"&gt;Ingreso&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="hidden" id="form-type" value="expense"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="number" id="form-amount" placeholder="0.00" step="0.01" required style="font-size: 1.2rem; font-weight:700; text-align: center;"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;label style="font-size:0.75rem; color:var(--text-muted); display:block; margin-bottom:5px; font-weight:600;"&gt;CATEGORÍA&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;select id="form-category" onchange="updateSubcategories()"&gt;&lt;/select&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="subcategory-container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;label style="font-size:0.75rem; color:var(--text-muted); display:block; margin-bottom:5px; font-weight:600;"&gt;SUBCATEGORÍA&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;select id="form-subcategory"&gt;&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;label style="font-size:0.75rem; color:var(--text-muted); display:block; margin-bottom:5px; font-weight:600;"&gt;DESCRIPCIÓN&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="text" id="form-name" placeholder="Ej. Cena, Sueldo, Spotify..." required&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;label style="font-size:0.75rem; color:var(--text-muted); display:block; margin-bottom:5px; font-weight:600;"&gt;FECHA&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="date" id="form-date" required&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button type="submit" style="width:100%; padding:16px; background:var(--primary); color:white; border:none; border-radius:14px; font-weight: 800; font-size:1rem; margin-top: 10px;"&gt;Guardar&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/form&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const apiKey = ""; // Provided by environment</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const categories = {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>"Comida": { icon: "ph-cooking-pot", subs: ["Restaurante", "Supermercado", "Snacks", "Otros"] },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>"Vivienda": { icon: "ph-house", subs: ["Renta", "Servicios", "Mantenimiento", "Otros"] },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>"Transporte": { icon: "ph-train", subs: ["Uber/Taxi", "Gasolina", "Bus/Metro", "Otros"] },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>"Suscripciones": { icon: "ph-calendar-check", subs: ["Bixi", "Apple", "Netflix", "Streaming", "Gimnasio", "Software", "Otros"] },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>"Salud": { icon: "ph-first-aid", subs: ["Farmacia", "Consulta", "Seguro", "Otros"] },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>"Ocio": { icon: "ph-popcorn", subs: ["Cine", "Viajes", "Salidas", "Otros"] },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>"Otros": { icon: "ph-tag", subs: ["Ropa", "Zapatos", "General"] }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const incomeCategories = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>"Sueldo": { icon: "ph-money", subs: ["Nómina", "Bono"] },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>"Inversiones": { icon: "ph-chart-line", subs: ["Dividendos", "Criptos"] },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>"Ventas": { icon: "ph-storefront", subs: ["Artículos", "Servicios"] },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>"Otros": { icon: "ph-plus-circle", subs: ["Regalo", "Reembolso"] }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>let currentCurrency = localStorage.getItem('fin_curr') || 'CAD';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let currencyFormatter = new Intl.NumberFormat('en-CA', { style: 'currency', currency: currentCurrency });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let db;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let charts = {};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const initDB = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return new Promise((res) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const req = indexedDB.open("FinV5_Kevin_Sub", 1);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>req.onupgradeneeded = (e) =&gt; e.target.result.createObjectStore("txs", { keyPath: "id", autoIncrement: true });</p>
+<p class="p1"><span class="Apple-converted-space">                </span>req.onsuccess = (e) =&gt; { db = e.target.result; res(); };</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>window.onload = async () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>await initDB();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>setupCategoryDropdown();</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const now = new Date();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('report-month-selector').value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('currency-selector').value = currentCurrency;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderAll();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('header-date').innerText = new Date().toLocaleDateString('es-ES', { weekday: 'long', month: 'long', day: 'numeric' });</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('trans-form').onsubmit = handleAdd;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('form-date').valueAsDate = new Date();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>async function getTransactions() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return new Promise(r =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const req = db.transaction("txs", "readonly").objectStore("txs").getAll();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>req.onsuccess = () =&gt; r(req.result);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>async function renderAll() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const txs = await getTransactions();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateMetrics(txs);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderList(txs);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateCharts(txs);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function updateMetrics(txs) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const now = new Date();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const monthly = txs.filter(t =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const d = new Date(t.date + 'T12:00:00');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return d.getMonth() === now.getMonth() &amp;&amp; d.getFullYear() === now.getFullYear();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const inc = monthly.filter(t =&gt; t.type === 'income').reduce((s,t) =&gt; s + t.amount, 0);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const exp = monthly.filter(t =&gt; t.type === 'expense').reduce((s,t) =&gt; s + t.amount, 0);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const total = txs.reduce((s,t) =&gt; s + (t.type === 'income' ? t.amount : -t.amount), 0);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('net-worth').innerText = currencyFormatter.format(total);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('monthly-income').innerText = currencyFormatter.format(inc);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('monthly-expense').innerText = currencyFormatter.format(exp);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('current-currency-label').innerText = currentCurrency;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderList(txs) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const sorted = [...txs].sort((a,b) =&gt; new Date(b.date) - new Date(a.date));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const recent = document.getElementById('recent-transactions');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const allList = document.getElementById('all-transactions-list');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const createItem = (t) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const div = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>div.className = 'transaction-item';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const catInfo = t.type === 'expense' ? categories[t.category] : incomeCategories[t.category];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>div.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="icon-box" style="background:var(--border)"&gt;&lt;i class="ph ${catInfo?.icon || 'ph-tag'}"&gt;&lt;/i&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="trans-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="trans-name"&gt;${t.name}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="trans-meta"&gt;${t.category} &gt; ${t.subcategory || 'General'} • ${t.date}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="trans-amount ${t.type === 'income' ? 'text-success' : 'text-danger'}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>${t.type === 'income' ? '+' : '-'}${currencyFormatter.format(t.amount)}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return div;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>recent.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>sorted.slice(0, 5).forEach(t =&gt; recent.appendChild(createItem(t)));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>allList.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>sorted.forEach(t =&gt; allList.appendChild(createItem(t)));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function setType(type) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('form-type').value = type;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const expBtn = document.getElementById('type-expense');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const incBtn = document.getElementById('type-income');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>expBtn.classList.toggle('active', type === 'expense');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>incBtn.classList.toggle('active', type === 'income');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>setupCategoryDropdown();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function setupCategoryDropdown() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const type = document.getElementById('form-type').value;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const s = document.getElementById('form-category');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const source = type === 'expense' ? categories : incomeCategories;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>s.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Object.keys(source).forEach(c =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const o = document.createElement('option');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>o.value = c; o.text = c; s.add(o);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateSubcategories();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function updateSubcategories() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const type = document.getElementById('form-type').value;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const cat = document.getElementById('form-category').value;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const subS = document.getElementById('form-subcategory');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const source = type === 'expense' ? categories : incomeCategories;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>subS.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (source[cat] &amp;&amp; source[cat].subs) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>source[cat].subs.forEach(sub =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const o = document.createElement('option');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>o.value = sub; o.text = sub; subS.add(o);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>async function handleAdd(e) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const data = {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>type: document.getElementById('form-type').value,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>amount: Math.abs(parseFloat(document.getElementById('form-amount').value)),</p>
+<p class="p1"><span class="Apple-converted-space">                </span>category: document.getElementById('form-category').value,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>subcategory: document.getElementById('form-subcategory').value,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>name: document.getElementById('form-name').value,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>date: document.getElementById('form-date').value</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const tx = db.transaction("txs", "readwrite");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>tx.objectStore("txs").add(data);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>tx.oncomplete = () =&gt; { closeModal(); renderAll(); e.target.reset(); document.getElementById('form-date').valueAsDate = new Date(); setType('expense'); };</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>async function generateMonthlyReport() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const selector = document.getElementById('report-month-selector').value;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [year, month] = selector.split('-').map(Number);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const txs = await getTransactions();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const monthlyTxs = txs.filter(t =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const d = new Date(t.date + 'T12:00:00');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return d.getFullYear() === year &amp;&amp; (d.getMonth() + 1) === month;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const container = document.getElementById('report-content');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (monthlyTxs.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>container.innerHTML = `&lt;div class="empty-state"&gt;&lt;p&gt;No hay datos.&lt;/p&gt;&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const income = monthlyTxs.filter(t =&gt; t.type === 'income').reduce((s,t) =&gt; s + t.amount, 0);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const expense = monthlyTxs.filter(t =&gt; t.type === 'expense').reduce((s,t) =&gt; s + t.amount, 0);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const savingsRate = income &gt; 0 ? (((income - expense) / income) * 100).toFixed(1) : 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>container.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="report-summary-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="report-row"&gt;&lt;span&gt;Ingresos&lt;/span&gt;&lt;span class="text-success"&gt;+${currencyFormatter.format(income)}&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="report-row"&gt;&lt;span&gt;Gastos&lt;/span&gt;&lt;span class="text-danger"&gt;-${currencyFormatter.format(expense)}&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="report-row" style="border-top:1px solid var(--border); margin-top:10px; padding-top:10px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span style="font-weight:700;"&gt;Balance&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span style="font-weight:700;"&gt;${currencyFormatter.format(income - expense)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="report-summary-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p style="font-size:0.75rem; color:var(--text-muted); font-weight:700;"&gt;TASA DE AHORRO&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 style="color:var(--primary); margin:5px 0;"&gt;${savingsRate}%&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="progress-bar-container"&gt;&lt;div class="progress-bar" style="width:${Math.min(100, Math.max(0, savingsRate))}%"&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function updateCharts(txs) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const now = new Date();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const ctx1 = document.getElementById('categoryChart').getContext('2d');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const catData = {};</p>
+<p class="p1"><span class="Apple-converted-space">            </span>txs.filter(t =&gt; t.type === 'expense' &amp;&amp; new Date(t.date + 'T12:00:00').getMonth() === now.getMonth())</p>
+<p class="p1"><span class="Apple-converted-space">               </span>.forEach(t =&gt; catData[t.category] = (catData[t.category] || 0) + t.amount);</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(charts.c1) charts.c1.destroy();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>charts.c1 = new Chart(ctx1, {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>type: 'doughnut',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>data: { labels: Object.keys(catData), datasets: [{ data: Object.values(catData), backgroundColor: ['#6366f1', '#10b981', '#f59e0b', '#ef4444', '#3b82f6'], borderWidth: 0 }] },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, cutout: '80%' }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const ctx2 = document.getElementById('balanceChart').getContext('2d');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const months = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const monthlyData = months.map((m, i) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const p = txs.filter(t =&gt; new Date(t.date + 'T12:00:00').getMonth() === i &amp;&amp; new Date(t.date + 'T12:00:00').getFullYear() === now.getFullYear());</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return p.filter(t =&gt; t.type === 'income').reduce((s,t) =&gt; s + t.amount, 0) - p.filter(t =&gt; t.type === 'expense').reduce((s,t) =&gt; s + t.amount, 0);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(charts.c2) charts.c2.destroy();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>charts.c2 = new Chart(ctx2, {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>type: 'bar',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>data: { labels: months, datasets: [{ data: monthlyData, backgroundColor: monthlyData.map(v =&gt; v &gt;= 0 ? '#22c55e' : '#ef4444'), borderRadius: 4 }] },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>options: { maintainAspectRatio: false, scales: { y: { display: false }, x: { grid: { display: false }, ticks: { font: { size: 9 } } } }, plugins: { legend: { display: false } } }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const ctx3 = document.getElementById('patrimonyChart').getContext('2d');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const sorted = [...txs].sort((a,b) =&gt; new Date(a.date) - new Date(b.date));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let b = 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const hist = sorted.map(t =&gt; { b += (t.type === 'income' ? t.amount : -t.amount); return b; });</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(charts.c3) charts.c3.destroy();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>charts.c3 = new Chart(ctx3, {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>type: 'line',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>data: { labels: sorted.map(t =&gt; t.date.slice(5)), datasets: [{ data: hist, borderColor: '#6366f1', backgroundColor: 'rgba(99, 102, 241, 0.1)', fill: true, tension: 0.4, pointRadius: 0 }] },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>options: { maintainAspectRatio: false, scales: { x: { ticks: { maxTicksLimit: 6, font: { size: 8 } }, grid: { display: false } }, y: { ticks: { font: { size: 8 } } } }, plugins: { legend: { display: false } } }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- GEMINI AI INTEGRATION ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>async function callGemini(prompt, systemPrompt = "") {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const payload = {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>contents: [{ parts: [{ text: prompt }] }],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>systemInstruction: { parts: [{ text: systemPrompt }] }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>let delay = 1000;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>for (let i = 0; i &lt; 5; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const response = await fetch(url, {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>method: 'POST',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>headers: { 'Content-Type': 'application/json' },</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>body: JSON.stringify(payload)</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (!response.ok) throw new Error('Retry');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const data = await response.json();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>return data.candidates?.[0]?.content?.parts?.[0]?.text;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} catch (e) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>await new Promise(r =&gt; setTimeout(r, delay));</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>delay *= 2;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return "Error al conectar con la IA. Por favor, intenta de nuevo.";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>async function getAIInsight() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const btn = document.getElementById('btn-ai-analyze');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const resBox = document.getElementById('ai-insight-result');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const txs = await getTransactions();</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (txs.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>resBox.innerText = "Agregue algunas transacciones primero para analizarlas.";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>resBox.style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>btn.disabled = true;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>btn.innerHTML = `&lt;span class="loading-dots"&gt;Analizando&lt;/span&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>resBox.style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>resBox.innerHTML = `&lt;div class="loading-dots"&gt;Consultando a Gemini&lt;/div&gt;`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const summary = txs.slice(-20).map(t =&gt; `${t.date}: ${t.type === 'income' ? '+' : '-'}${t.amount} (${t.category} - ${t.name})`).join('\n');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const prompt = `Analiza estas transacciones recientes y dame un consejo financiero corto (2 párrafos máx) y motivador:\n${summary}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const system = "Eres un experto coach financiero personal llamado Kevin's AI. Habla en español de forma amigable y profesional.";</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const result = await callGemini(prompt, system);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>resBox.innerText = result;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>btn.disabled = false;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>btn.innerHTML = `<span class="s1">✨</span> Analizar mi mes`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>async function getAISavings() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const btn = document.getElementById('btn-ai-save');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const card = document.getElementById('ai-saving-card');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const content = document.getElementById('ai-saving-content');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const txs = await getTransactions();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>btn.disabled = true;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>btn.innerHTML = `&lt;span class="loading-dots"&gt;Calculando plan&lt;/span&gt;`;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const expenses = txs.filter(t =&gt; t.type === 'expense').map(t =&gt; `${t.category}: ${t.amount}`).join(', ');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const prompt = `Basado en estos gastos: ${expenses}. Sugiere 3 formas específicas y realistas de ahorrar un 15% el próximo mes. Sé muy breve.`;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const result = await callGemini(prompt, "Experto en ahorro personal.");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>content.innerText = result;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>card.style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>btn.disabled = false;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>btn.innerHTML = `<span class="s1">✨</span> Generar plan de ahorro`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>async function askAIChat() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const input = document.getElementById('ai-chat-input');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const resBox = document.getElementById('ai-chat-response');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const query = input.value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!query) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>resBox.style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>resBox.innerHTML = `&lt;div class="loading-dots"&gt;Pensando&lt;/div&gt;`;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const txs = await getTransactions();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const total = txs.reduce((s,t) =&gt; s + (t.type === 'income' ? t.amount : -t.amount), 0);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const context = `Contexto del usuario: Patrimonio total ${total} ${currentCurrency}. Pregunta: ${query}`;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const result = await callGemini(context, "Asistente financiero personal rápido y útil.");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>resBox.innerText = result;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>input.value = "";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function openModal() { document.getElementById('modalOverlay').style.display='flex'; setTimeout(() =&gt; document.getElementById('modal').classList.add('active'), 10); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function closeModal() { document.getElementById('modal').classList.remove('active'); setTimeout(() =&gt; document.getElementById('modalOverlay').style.display='none', 300); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function toggleTheme() { document.body.setAttribute('data-theme', document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function handleNavClick(el, v) { document.querySelectorAll('.nav-item').forEach(i =&gt; i.classList.remove('active')); el.classList.add('active'); showView(v); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function showView(v) { document.querySelectorAll('.view').forEach(el =&gt; el.classList.add('hidden')); document.getElementById('view-'+v).classList.remove('hidden'); if(v==='reports') generateMonthlyReport(); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function changeCurrency() { currentCurrency = document.getElementById('currency-selector').value; localStorage.setItem('fin_curr', currentCurrency); currencyFormatter = new Intl.NumberFormat('en-CA', { style: 'currency', currency: currentCurrency }); renderAll(); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>async function resetApp() { if(confirm('¿Borrar todo?')) { const tx = db.transaction("txs", "readwrite"); tx.objectStore("txs").clear(); tx.oncomplete = () =&gt; renderAll(); } }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
